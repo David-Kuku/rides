@@ -1,0 +1,5 @@
+{
+  "database-url-var": "DATABASE_URL",
+  "migration-file-language": "sql",
+  "dir": "migrations"
+}

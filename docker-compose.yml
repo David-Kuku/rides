@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: rides-postgis
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: rides
+      POSTGRES_PASSWORD: rides
+      POSTGRES_DB: rides
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
