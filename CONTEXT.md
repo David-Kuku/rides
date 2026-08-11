@@ -106,6 +106,18 @@ consumer that stores latest positions). This gets hands-on with Kafka topics /
 partitions / consumer groups immediately, and establishes the multitenancy
 foundation everything else builds on.
 
+## Later phase — AWS deployment (ECR, ECS, S3, etc.)
+
+Once the core domain logic (auth, matching, Kafka pipeline) is working locally via
+Docker Compose, add a deployment slice covering AWS:
+- **ECR** — host the Docker images already being built locally.
+- **ECS** (likely Fargate) — run those containers in the cloud.
+- **S3** — object storage (driver documents/vehicle photos, log/backup artifacts).
+
+Sequenced deliberately *after* the app works, not interleaved — deploying
+infra before there's real domain logic behind it means learning ECS/ECR
+without a concrete app to anchor the concepts to.
+
 ## Teaching approach (same as payment-app)
 
 - Build in vertical slices, not top-down.
